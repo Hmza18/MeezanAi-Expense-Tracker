@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Islamic minimal luxury: warm cream, near-black, deep emerald, muted gold */
+    --background: 40 30% 96%;
+    --foreground: 0 0% 10%;
+    --primary: 160 84% 27%;
+    --primary-foreground: 0 0% 98%;
+    --accent: 43 50% 45%;
+    --muted: 40 20% 94%;
+    --muted-foreground: 24 10% 40%;
+    --card: 40 25% 99%;
+    --card-foreground: 0 0% 10%;
+    --border: 40 15% 88%;
+    --ring: 160 84% 27%;
+  }
+
+  .dark {
+    --background: 24 10% 8%;
+    --foreground: 40 25% 96%;
+    --primary: 160 84% 35%;
+    --primary-foreground: 24 10% 8%;
+    --accent: 43 74% 45%;
+    --muted: 24 10% 14%;
+    --muted-foreground: 40 15% 65%;
+    --card: 24 10% 11%;
+    --card-foreground: 40 25% 96%;
+    --border: 24 10% 18%;
+    --ring: 160 84% 35%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}
+
+/* Minimal: soft surfaces, no loud gradients */
+@layer utilities {
+  .page-gradient {
+    background: hsl(var(--background));
+  }
+  .dark .page-gradient {
+    background: hsl(var(--background));
+  }
+  .card-gradient {
+    background: hsl(var(--card));
+  }
+  .dark .card-gradient {
+    background: hsl(var(--card));
+  }
+  /* Optional: very low-opacity geometric/arabesque background */
+  .bg-pattern-subtle {
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 5 L35 30 L30 55 L25 30 Z' fill='none' stroke='%231a1a1a' stroke-width='0.15' opacity='0.04'/%3E%3Cpath d='M5 30 L30 25 L55 30 L30 35 Z' fill='none' stroke='%231a1a1a' stroke-width='0.15' opacity='0.04'/%3E%3C/svg%3E");
+  }
+}
+
+/* Short, purposeful animations (200–400ms) */
+@layer utilities {
+  .animate-in {
+    animation-duration: 0.4s;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+    animation-fill-mode: both;
+  }
+  .animate-in.fade-in {
+    animation-name: meezanFadeIn;
+  }
+  .animate-in.slide-in-from-bottom-2 {
+    animation-name: meezanSlideInBottom2;
+  }
+  .animate-in.slide-in-from-bottom-4 {
+    animation-name: meezanSlideInBottom4;
+  }
+  /* Combined fade + slide for page content */
+  .animate-entrance {
+    animation: meezanFadeSlideIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .duration-200 { animation-duration: 0.2s; }
+  .duration-300 { animation-duration: 0.3s; }
+  .duration-500 { animation-duration: 0.5s; }
+}
+
+@keyframes meezanFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes meezanFadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes meezanSlideInBottom2 {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes meezanSlideInBottom4 {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
